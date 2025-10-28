@@ -179,5 +179,141 @@
         }
       }
     ]
+  },
+  "QA1K6-0229230:af79ddfc-4157-4c6c-8ea4-cb14d4f83cf1": {
+    "id": "af79ddfc-4157-4c6c-8ea4-cb14d4f83cf1",
+    "name": "SubmitChannel",
+    "parentTraceId": "QA1K6-0229230",
+    "status": "completed",
+    "startTime": 1761640229232,
+    "endTime": 1761640229625,
+    "entryPoint": {
+      "type": "api",
+      "stepName": "SubmitChannel"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761640229614,
+        "level": "info",
+        "message": "Received submission request",
+        "metadata": {
+          "traceId": "QA1K6-0229230",
+          "step": "SubmitChannel",
+          "body": {
+            "channel": "@chaiaurcode",
+            "email": "test@test.com"
+          },
+          "level": "info",
+          "time": 1761640229585,
+          "msg": "Received submission request"
+        }
+      }
+    ]
+  },
+  "22TK2-0252258:6f9fa2be-b071-4440-9025-944f59721cf0": {
+    "id": "6f9fa2be-b071-4440-9025-944f59721cf0",
+    "name": "SubmitChannel",
+    "parentTraceId": "22TK2-0252258",
+    "status": "completed",
+    "startTime": 1761640252258,
+    "endTime": 1761640252562,
+    "entryPoint": {
+      "type": "api",
+      "stepName": "SubmitChannel"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761640252552,
+        "level": "info",
+        "message": "Received submission request",
+        "metadata": {
+          "traceId": "22TK2-0252258",
+          "step": "SubmitChannel",
+          "body": {
+            "channel": "@chaiaurcode",
+            "email": "test@test.com"
+          },
+          "level": "info",
+          "time": 1761640252550,
+          "msg": "Received submission request"
+        }
+      }
+    ]
+  },
+  "5XSHW-1732484:1a69bc60-b71c-4c3b-bb11-df0dd206bdb9": {
+    "id": "1a69bc60-b71c-4c3b-bb11-df0dd206bdb9",
+    "name": "SubmitChannel",
+    "parentTraceId": "5XSHW-1732484",
+    "status": "completed",
+    "startTime": 1761641732484,
+    "endTime": 1761641732840,
+    "entryPoint": {
+      "type": "api",
+      "stepName": "SubmitChannel"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761641732809,
+        "level": "info",
+        "message": "Received submission request",
+        "metadata": {
+          "traceId": "5XSHW-1732484",
+          "step": "SubmitChannel",
+          "body": {
+            "channel": "@chaiaurcode",
+            "email": "test@test.com"
+          },
+          "level": "info",
+          "time": 1761641732808,
+          "msg": "Received submission request"
+        }
+      },
+      {
+        "type": "state",
+        "timestamp": 1761641732813,
+        "operation": "set",
+        "data": {
+          "traceId": "job: job_1761641732809_73fcxw99w",
+          "key": {
+            "jobId": "job_1761641732809_73fcxw99w",
+            "channel": "@chaiaurcode",
+            "email": "test@test.com",
+            "status": "queued",
+            "createdAt": "2025-10-28T08:55:32.809Z"
+          },
+          "value": true
+        }
+      },
+      {
+        "type": "log",
+        "timestamp": 1761641732819,
+        "level": "info",
+        "message": "Job created",
+        "metadata": {
+          "traceId": "5XSHW-1732484",
+          "step": "SubmitChannel",
+          "jobId": "job_1761641732809_73fcxw99w",
+          "channel": "@chaiaurcode",
+          "email": "test@test.com",
+          "level": "info",
+          "time": 1761641732816,
+          "msg": "Job created"
+        }
+      },
+      {
+        "type": "emit",
+        "timestamp": 1761641732819,
+        "topic": "yt.submit",
+        "success": true,
+        "data": {
+          "jobId": "job_1761641732809_73fcxw99w",
+          "channel": "@chaiaurcode",
+          "email": "test@test.com"
+        }
+      }
+    ]
   }
 }
