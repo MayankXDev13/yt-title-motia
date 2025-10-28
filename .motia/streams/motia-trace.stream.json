@@ -1,0 +1,183 @@
+{
+  "7YQFZ-5093167:168e8e8c-7b5c-4418-a6dd-f74c3bffb3d8": {
+    "id": "168e8e8c-7b5c-4418-a6dd-f74c3bffb3d8",
+    "name": "ApiTrigger",
+    "parentTraceId": "7YQFZ-5093167",
+    "status": "completed",
+    "startTime": 1761635093167,
+    "endTime": 1761635100313,
+    "entryPoint": {
+      "type": "api",
+      "stepName": "ApiTrigger"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761635093670,
+        "level": "info",
+        "message": "Step 01 – Processing API Step",
+        "metadata": {
+          "traceId": "7YQFZ-5093167",
+          "flows": [
+            "basic-tutorial"
+          ],
+          "step": "ApiTrigger",
+          "body": {
+            "pet": {
+              "name": "Jack",
+              "photoUrl": "https://images.dog.ceo/breeds/pug/n02110958_13560.jpg"
+            },
+            "foodOrder": {
+              "id": "food-order-1",
+              "quantity": 0
+            }
+          },
+          "level": "info",
+          "time": 1761635093668,
+          "msg": "Step 01 – Processing API Step"
+        }
+      },
+      {
+        "type": "emit",
+        "timestamp": 1761635100289,
+        "topic": "process-food-order",
+        "success": true,
+        "data": {
+          "id": "food-order-1",
+          "quantity": 0,
+          "email": "test@test.com",
+          "petId": 9223372036854750000
+        }
+      }
+    ]
+  },
+  "7YQFZ-5093167:6222dc62-c6a5-4ebc-8d82-894961aff7eb": {
+    "id": "6222dc62-c6a5-4ebc-8d82-894961aff7eb",
+    "name": "ProcessFoodOrder",
+    "parentTraceId": "7YQFZ-5093167",
+    "status": "completed",
+    "startTime": 1761635100289,
+    "endTime": 1761635107773,
+    "entryPoint": {
+      "type": "event",
+      "stepName": "ProcessFoodOrder"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761635100664,
+        "level": "info",
+        "message": "Step 02 – Process food order",
+        "metadata": {
+          "traceId": "7YQFZ-5093167",
+          "flows": [
+            "basic-tutorial"
+          ],
+          "step": "ProcessFoodOrder",
+          "input": {
+            "id": "food-order-1",
+            "quantity": 0,
+            "email": "test@test.com",
+            "petId": 9223372036854750000
+          },
+          "level": "info",
+          "time": 1761635100663,
+          "msg": "Step 02 – Process food order"
+        }
+      },
+      {
+        "type": "state",
+        "timestamp": 1761635107756,
+        "operation": "set",
+        "data": {
+          "traceId": "orders",
+          "key": 9223372036854776000,
+          "value": true
+        }
+      },
+      {
+        "type": "emit",
+        "timestamp": 1761635107757,
+        "topic": "notification",
+        "success": true,
+        "data": {
+          "email": "test@test.com",
+          "templateId": "new-order",
+          "templateData": {
+            "status": "placed",
+            "shipDate": "2025-10-28T07:05:00.664+0000",
+            "id": 9223372036854776000,
+            "petId": 1,
+            "quantity": 0
+          }
+        }
+      }
+    ]
+  },
+  "7YQFZ-5093167:fbb242e5-9b37-4504-bc4b-a79663d3c1c5": {
+    "id": "fbb242e5-9b37-4504-bc4b-a79663d3c1c5",
+    "name": "Notification",
+    "parentTraceId": "7YQFZ-5093167",
+    "status": "completed",
+    "startTime": 1761635107757,
+    "endTime": 1761635108042,
+    "entryPoint": {
+      "type": "event",
+      "stepName": "Notification"
+    },
+    "events": [
+      {
+        "type": "log",
+        "timestamp": 1761635108030,
+        "level": "info",
+        "message": "Processing Notification",
+        "metadata": {
+          "traceId": "7YQFZ-5093167",
+          "flows": [
+            "basic-tutorial"
+          ],
+          "step": "Notification",
+          "data": {
+            "templateId": "new-order",
+            "templateData": {
+              "status": "placed",
+              "shipDate": "2025-10-28T07:05:00.664+0000",
+              "id": 9223372036854776000,
+              "petId": 1,
+              "quantity": 0
+            }
+          },
+          "email": "te**@test.com",
+          "level": "info",
+          "time": 1761635108029,
+          "msg": "Processing Notification"
+        }
+      },
+      {
+        "type": "log",
+        "timestamp": 1761635108031,
+        "level": "info",
+        "message": "New notification sent",
+        "metadata": {
+          "traceId": "7YQFZ-5093167",
+          "flows": [
+            "basic-tutorial"
+          ],
+          "step": "Notification",
+          "templateId": "new-order",
+          "email": "te**@test.com",
+          "templateData": {
+            "status": "placed",
+            "shipDate": "2025-10-28T07:05:00.664+0000",
+            "id": 9223372036854776000,
+            "petId": 1,
+            "quantity": 0
+          },
+          "level": "info",
+          "time": 1761635108030,
+          "msg": "New notification sent"
+        }
+      }
+    ]
+  }
+}
